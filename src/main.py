@@ -67,8 +67,8 @@ def main():
         
         # 5. 圆检测
         print("正在检测圆形零件...")
-        circles = detect_circles(processed_image, dp=1.2, min_dist=50, param1=100, param2=30)
-        if circles:
+        circles = detect_circles(processed_image, dp=1.2, min_dist=50, param1=100, param2=80, min_radius=20, max_radius=250)
+        if len(circles) > 0:
             print(f"检测到 {len(circles)} 个圆形零件")
             for i, (cx, cy, r) in enumerate(circles):
                 circle_image = original_image.copy()
