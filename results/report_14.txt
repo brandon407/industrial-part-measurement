@@ -1,0 +1,19 @@
+# 工业零件尺寸测量报告
+
+## 测量结果
+- width: 318.00
+- height: 505.00
+- area: 109622.00
+- perimeter: 5086.38
+- min_rect_width: 502.34
+- min_rect_height: 317.98
+- min_circle_diameter: 511.36
+
+## 与标准比较
+- width: 318.00 (标准: 200.00) ✗
+- height: 505.00 (标准: 300.00) ✗
+- area: 109622.00 (标准: 40000.00) ✗
+- min_circle_diameter: 511.36 (标准: 80.00) ✗
+
+## 整体评价
+产品不合格
