@@ -7,7 +7,7 @@ import argparse
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.preprocessing import preprocess_image
-from utils.edge_detection import detect_edges, apply_threshold, find_contours, filter_contours
+from utils.edge_detection import detect_edges, apply_threshold, find_contours, filter_contours, detect_circles
 from utils.measurement import calculate_dimensions, compare_with_standard, visualize_measurements, generate_report
 
 def main():
@@ -65,7 +65,24 @@ def main():
             print("未找到符合条件的轮廓")
             return
         
-        # 5. 尺寸测量和分析
+        # 5. 圆检测
+        print("正在检测圆形零件...")
+        circles = detect_circles(processed_image, dp=1.2, min_dist=50, param1=100, param2=30)
+        if circles:
+            print(f"检测到 {len(circles)} 个圆形零件")
+            for i, (cx, cy, r) in enumerate(circles):
+                circle_image = original_image.copy()
+                cv2.circle(circle_image, (cx, cy), r, (0, 255, 0), 2)
+                cv2.circle(circle_image, (cx, cy), 3, (0, 0, 255), -1)
+                cv2.putText(circle_image, f"Circle {i+1}: r={r}", (cx - 40, cy - r - 10),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+                circle_path = os.path.join(args.output, f"circle_{i}.jpg")
+                cv2.imwrite(circle_path, circle_image)
+                print(f"圆检测结果已保存到: {circle_path}")
+        else:
+            print("未检测到圆形零件")
+
+        # 6. 尺寸测量和分析
         print("正在测量尺寸...")
         results = []
         for i, contour in enumerate(filtered_contours):

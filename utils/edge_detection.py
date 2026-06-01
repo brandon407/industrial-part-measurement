@@ -99,6 +99,28 @@ def get_contour_bounding_box(contour):
     """
     return cv2.boundingRect(contour)
 
+def detect_circles(image, dp=1.2, min_dist=50, param1=100, param2=30, min_radius=10, max_radius=200):
+    """
+    使用霍夫圆变换检测图像中的圆形零件
+    :param image: 输入灰度图像
+    :param dp: 累加器分辨率与图像分辨率的反比
+    :param min_dist: 检测到的圆之间的最小距离
+    :param param1: Canny边缘检测的高阈值
+    :param param2: 累加器阈值（越小检测到越多圆）
+    :param min_radius: 最小圆半径
+    :param max_radius: 最大圆半径
+    :return: 检测到的圆列表，每个圆为 (x, y, radius)
+    """
+    circles = cv2.HoughCircles(
+        image, cv2.HOUGH_GRADIENT, dp=dp, minDist=min_dist,
+        param1=param1, param2=param2,
+        minRadius=min_radius, maxRadius=max_radius
+    )
+    if circles is not None:
+        circles = np.uint16(np.around(circles[0]))
+        return circles
+    return []
+
 def get_contour_center(contour):
     """
     获取轮廓的中心坐标
